@@ -17,6 +17,7 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
 
@@ -24,7 +25,10 @@ class MainActivity : AppCompatActivity() {
         private const val TAG = "CodexMainActivity"
     }
 
-    private lateinit var webView: WebView
+    private lateinit var codexWebView: WebView
+    private lateinit var openclawWebView: WebView
+    private lateinit var antigravityWebView: WebView
+    private lateinit var bottomNavigation: BottomNavigationView
     private lateinit var loadingOverlay: View
     private lateinit var statusText: TextView
     private lateinit var statusDetail: TextView
@@ -35,7 +39,10 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        webView = findViewById(R.id.webView)
+        codexWebView = findViewById(R.id.codexWebView)
+        openclawWebView = findViewById(R.id.openclawWebView)
+        antigravityWebView = findViewById(R.id.antigravityWebView)
+        bottomNavigation = findViewById(R.id.bottom_navigation)
         loadingOverlay = findViewById(R.id.loadingOverlay)
         statusText = findViewById(R.id.statusText)
         statusDetail = findViewById(R.id.statusDetail)
@@ -45,7 +52,8 @@ class MainActivity : AppCompatActivity() {
 
         requestBatteryOptimizationExemption()
         startForegroundService()
-        setupWebView()
+        setupWebViews()
+        setupBottomNavigation()
         startSetupFlow()
     }
 
@@ -82,35 +90,69 @@ class MainActivity : AppCompatActivity() {
 
     @Deprecated("Use onBackPressedDispatcher")
     override fun onBackPressed() {
-        if (webView.canGoBack()) {
-            webView.goBack()
-        } else {
+        var handled = false
+        val webViews = listOf(codexWebView, openclawWebView, antigravityWebView)
+        for (wv in webViews) {
+            if (wv.visibility == View.VISIBLE && wv.canGoBack()) {
+                wv.goBack()
+                handled = true
+                break
+            }
+        }
+        if (!handled) {
             @Suppress("DEPRECATION")
             super.onBackPressed()
         }
     }
 
     @android.annotation.SuppressLint("SetJavaScriptEnabled")
-    private fun setupWebView() {
-        webView.settings.apply {
-            javaScriptEnabled = true
-            domStorageEnabled = true
-            databaseEnabled = true
-            allowFileAccess = false
-            setSupportZoom(false)
-        }
+    private fun setupWebViews() {
+        val webViews = listOf(codexWebView, openclawWebView, antigravityWebView)
+        for (wv in webViews) {
+            wv.settings.apply {
+                javaScriptEnabled = true
+                domStorageEnabled = true
+                databaseEnabled = true
+                allowFileAccess = false
+                setSupportZoom(false)
+            }
 
-        webView.webViewClient = object : WebViewClient() {
-            override fun shouldOverrideUrlLoading(
-                view: WebView,
-                url: String,
-            ): Boolean = false
-        }
+            wv.webViewClient = object : WebViewClient() {
+                override fun shouldOverrideUrlLoading(
+                    view: WebView,
+                    url: String,
+                ): Boolean = false
+            }
 
-        webView.webChromeClient = object : WebChromeClient() {
-            override fun onConsoleMessage(msg: ConsoleMessage): Boolean {
-                Log.d(TAG, "[WebView] ${msg.sourceId()}:${msg.lineNumber()} ${msg.message()}")
-                return true
+            wv.webChromeClient = object : WebChromeClient() {
+                override fun onConsoleMessage(msg: ConsoleMessage): Boolean {
+                    Log.d(TAG, "[WebView] ${msg.sourceId()}:${msg.lineNumber()} ${msg.message()}")
+                    return true
+                }
+            }
+        }
+    }
+
+    private fun setupBottomNavigation() {
+        bottomNavigation.setOnItemSelectedListener { item ->
+            codexWebView.visibility = View.GONE
+            openclawWebView.visibility = View.GONE
+            antigravityWebView.visibility = View.GONE
+
+            when (item.itemId) {
+                R.id.navigation_codex -> {
+                    codexWebView.visibility = View.VISIBLE
+                    true
+                }
+                R.id.navigation_openclaw -> {
+                    openclawWebView.visibility = View.VISIBLE
+                    true
+                }
+                R.id.navigation_antigravity -> {
+                    antigravityWebView.visibility = View.VISIBLE
+                    true
+                }
+                else -> false
             }
         }
     }
@@ -185,6 +227,15 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        // Step 2e: Install Chromium
+        if (!serverManager.isChromiumInstalled()) {
+            updateStatus("Installing Chromium…")
+            val chromOk = serverManager.installChromium { msg -> updateDetail(msg) }
+            if (!chromOk) {
+                Log.w(TAG, "Chromium install failed")
+            }
+        }
+
         // Step 3: Install Codex CLI
         if (!serverManager.isCodexInstalled()) {
             updateStatus("Installing Codex CLI…", "This may take a few minutes")
@@ -215,11 +266,22 @@ class MainActivity : AppCompatActivity() {
         serverManager.ensureFullAccessConfig()
         serverManager.ensureDefaultWorkspace()
 
+        // Step 3d: Write nexus.json config for agents to find the browser
+        serverManager.ensureNexusConfig()
+
         // Step 4: Start CONNECT proxy (needed for native binary DNS/TLS)
         updateStatus("Starting network proxy…")
         if (!serverManager.startProxy()) {
             throw RuntimeException("Failed to start network proxy")
         }
+
+        // Step 4b: Start Chromium node
+        updateStatus("Starting Chromium…")
+        serverManager.startChromium()
+
+        // Step 4c: Start Antigravity placeholder
+        updateStatus("Starting Antigravity…")
+        serverManager.startAntigravityPlaceholder()
 
         // Step 5: Authenticate via `codex login`
         updateStatus("Checking authentication…")
@@ -284,8 +346,11 @@ class MainActivity : AppCompatActivity() {
         // Step 10: Show web UI
         runOnUiThread {
             showLoading(false)
-            webView.visibility = View.VISIBLE
-            webView.loadUrl("http://127.0.0.1:${CodexServerManager.SERVER_PORT}/")
+            bottomNavigation.visibility = View.VISIBLE
+            codexWebView.visibility = View.VISIBLE
+            codexWebView.loadUrl("http://127.0.0.1:${CodexServerManager.SERVER_PORT}/")
+            openclawWebView.loadUrl("http://127.0.0.1:${CodexServerManager.OPENCLAW_CONTROL_UI_PORT}/")
+            antigravityWebView.loadUrl("http://127.0.0.1:${CodexServerManager.ANTIGRAVITY_PORT}/")
         }
     }
 

@@ -8,7 +8,6 @@ import {
   resolveHomeRelativePath,
   resolveRequiredHomeDir,
 } from "./infra/home-dir.js";
-import { isPlainObject } from "./infra/plain-object.js";
 import { resolveTimerTimeoutMs } from "./shared/number-coercion.js";
 export { escapeRegExp } from "./shared/regexp.js";
 
