@@ -28,6 +28,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var codexWebView: WebView
     private lateinit var openclawWebView: WebView
     private lateinit var antigravityWebView: WebView
+    private lateinit var claudeWebView: WebView
     private lateinit var bottomNavigation: BottomNavigationView
     private lateinit var loadingOverlay: View
     private lateinit var statusText: TextView
@@ -42,6 +43,7 @@ class MainActivity : AppCompatActivity() {
         codexWebView = findViewById(R.id.codexWebView)
         openclawWebView = findViewById(R.id.openclawWebView)
         antigravityWebView = findViewById(R.id.antigravityWebView)
+        claudeWebView = findViewById(R.id.claudeWebView)
         bottomNavigation = findViewById(R.id.bottom_navigation)
         loadingOverlay = findViewById(R.id.loadingOverlay)
         statusText = findViewById(R.id.statusText)
@@ -91,7 +93,7 @@ class MainActivity : AppCompatActivity() {
     @Deprecated("Use onBackPressedDispatcher")
     override fun onBackPressed() {
         var handled = false
-        val webViews = listOf(codexWebView, openclawWebView, antigravityWebView)
+        val webViews = listOf(codexWebView, openclawWebView, antigravityWebView, claudeWebView)
         for (wv in webViews) {
             if (wv.visibility == View.VISIBLE && wv.canGoBack()) {
                 wv.goBack()
@@ -107,7 +109,7 @@ class MainActivity : AppCompatActivity() {
 
     @android.annotation.SuppressLint("SetJavaScriptEnabled")
     private fun setupWebViews() {
-        val webViews = listOf(codexWebView, openclawWebView, antigravityWebView)
+        val webViews = listOf(codexWebView, openclawWebView, antigravityWebView, claudeWebView)
         for (wv in webViews) {
             wv.settings.apply {
                 javaScriptEnabled = true
@@ -138,6 +140,7 @@ class MainActivity : AppCompatActivity() {
             codexWebView.visibility = View.GONE
             openclawWebView.visibility = View.GONE
             antigravityWebView.visibility = View.GONE
+            claudeWebView.visibility = View.GONE
 
             when (item.itemId) {
                 R.id.navigation_codex -> {
@@ -150,6 +153,10 @@ class MainActivity : AppCompatActivity() {
                 }
                 R.id.navigation_antigravity -> {
                     antigravityWebView.visibility = View.VISIBLE
+                    true
+                }
+                R.id.navigation_claude -> {
+                    claudeWebView.visibility = View.VISIBLE
                     true
                 }
                 else -> false
@@ -283,6 +290,14 @@ class MainActivity : AppCompatActivity() {
         updateStatus("Starting Antigravity…")
         serverManager.startAntigravityPlaceholder()
 
+        // Step 4d: Start Hermes placeholder
+        updateStatus("Starting Hermes…")
+        serverManager.startHermesPlaceholder()
+
+        // Step 4e: Start Claude Code placeholder
+        updateStatus("Starting Claude Code…")
+        serverManager.startClaudePlaceholder()
+
         // Step 5: Authenticate via `codex login`
         updateStatus("Checking authentication…")
         if (!serverManager.isLoggedIn()) {
@@ -351,6 +366,7 @@ class MainActivity : AppCompatActivity() {
             codexWebView.loadUrl("http://127.0.0.1:${CodexServerManager.SERVER_PORT}/")
             openclawWebView.loadUrl("http://127.0.0.1:${CodexServerManager.OPENCLAW_CONTROL_UI_PORT}/")
             antigravityWebView.loadUrl("http://127.0.0.1:${CodexServerManager.ANTIGRAVITY_PORT}/")
+            claudeWebView.loadUrl("http://127.0.0.1:${CodexServerManager.CLAUDE_PORT}/")
         }
     }
 

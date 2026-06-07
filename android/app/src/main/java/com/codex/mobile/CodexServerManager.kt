@@ -25,6 +25,8 @@ class CodexServerManager(private val context: Context) {
         const val OPENCLAW_CONTROL_UI_PORT = 19001
         const val ANTIGRAVITY_PORT = 8004
         const val CHROMIUM_PORT = 9222
+        const val HERMES_PORT = 4000
+        const val CLAUDE_PORT = 8005
     }
 
     private var serverProcess: Process? = null
@@ -33,6 +35,8 @@ class CodexServerManager(private val context: Context) {
     private var openClawControlUiProcess: Process? = null
     private var antigravityProcess: Process? = null
     private var chromiumProcess: Process? = null
+    private var hermesProcess: Process? = null
+    private var claudeProcess: Process? = null
 
     val isRunning: Boolean
         get() {
@@ -1446,6 +1450,8 @@ WEOF
         stopProxy()
         stopAntigravityPlaceholder()
         stopChromium()
+        stopHermesPlaceholder()
+        stopClaudePlaceholder()
         Log.i(TAG, "Server stopped")
     }
 
@@ -1495,6 +1501,88 @@ WEOF
     private fun stopAntigravityPlaceholder() {
         antigravityProcess?.destroy()
         antigravityProcess = null
+    }
+
+    fun startHermesPlaceholder(): Boolean {
+        if (hermesProcess != null) {
+            Log.i(TAG, "Hermes placeholder already running")
+            return true
+        }
+
+        val paths = BootstrapInstaller.getPaths(context)
+        val env = buildEnvironment(paths)
+        val shell = "${paths.prefixDir}/bin/sh"
+        val command = "exec python3 -m http.server $HERMES_PORT --bind 127.0.0.1"
+
+        Log.i(TAG, "Starting Hermes placeholder: $command")
+
+        val pb = ProcessBuilder(shell, "-c", command)
+        pb.environment().clear()
+        pb.environment().putAll(env)
+        pb.directory(File(paths.homeDir))
+        pb.redirectErrorStream(true)
+
+        try {
+            hermesProcess = pb.start()
+            Thread {
+                val reader = BufferedReader(InputStreamReader(hermesProcess!!.inputStream))
+                var line = reader.readLine()
+                while (line != null) {
+                    Log.d(TAG, "[hermes] $line")
+                    line = reader.readLine()
+                }
+            }.start()
+            return true
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to start Hermes placeholder", e)
+            return false
+        }
+    }
+
+    private fun stopHermesPlaceholder() {
+        hermesProcess?.destroy()
+        hermesProcess = null
+    }
+
+    fun startClaudePlaceholder(): Boolean {
+        if (claudeProcess != null) {
+            Log.i(TAG, "Claude placeholder already running")
+            return true
+        }
+
+        val paths = BootstrapInstaller.getPaths(context)
+        val env = buildEnvironment(paths)
+        val shell = "${paths.prefixDir}/bin/sh"
+        val command = "exec python3 -m http.server $CLAUDE_PORT --bind 127.0.0.1"
+
+        Log.i(TAG, "Starting Claude placeholder: $command")
+
+        val pb = ProcessBuilder(shell, "-c", command)
+        pb.environment().clear()
+        pb.environment().putAll(env)
+        pb.directory(File(paths.homeDir))
+        pb.redirectErrorStream(true)
+
+        try {
+            claudeProcess = pb.start()
+            Thread {
+                val reader = BufferedReader(InputStreamReader(claudeProcess!!.inputStream))
+                var line = reader.readLine()
+                while (line != null) {
+                    Log.d(TAG, "[claude] $line")
+                    line = reader.readLine()
+                }
+            }.start()
+            return true
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to start Claude placeholder", e)
+            return false
+        }
+    }
+
+    private fun stopClaudePlaceholder() {
+        claudeProcess?.destroy()
+        claudeProcess = null
     }
 
     fun startChromium(): Boolean {
