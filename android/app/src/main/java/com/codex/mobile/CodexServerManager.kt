@@ -23,12 +23,20 @@ class CodexServerManager(private val context: Context) {
         private const val CODEX_VERSION = "0.104.0"
         const val OPENCLAW_GATEWAY_PORT = 18789
         const val OPENCLAW_CONTROL_UI_PORT = 19001
+        const val ANTIGRAVITY_PORT = 8004
+        const val CHROMIUM_PORT = 9222
+        const val HERMES_PORT = 4000
+        const val CLAUDE_PORT = 8005
     }
 
     private var serverProcess: Process? = null
     private var proxyProcess: Process? = null
     private var openClawGatewayProcess: Process? = null
     private var openClawControlUiProcess: Process? = null
+    private var antigravityProcess: Process? = null
+    private var chromiumProcess: Process? = null
+    private var hermesProcess: Process? = null
+    private var claudeProcess: Process? = null
 
     val isRunning: Boolean
         get() {
@@ -301,6 +309,53 @@ WEOF
         runInPrefix(fixCmd, onOutput = { onProgress(it) })
 
         return isPythonInstalled()
+    }
+
+    fun isChromiumInstalled(): Boolean {
+        val paths = BootstrapInstaller.getPaths(context)
+        return File(paths.prefixDir, "bin/chromium-browser").exists() || File(paths.prefixDir, "bin/chromium").exists()
+    }
+
+    fun installChromium(onProgress: (String) -> Unit): Boolean {
+        val paths = BootstrapInstaller.getPaths(context)
+        val prefix = paths.prefixDir
+
+        onProgress("Downloading Chromium…")
+
+        val downloadCmd = """
+            cd $prefix/tmp &&
+            apt-get update --allow-insecure-repositories 2>&1;
+            apt-get download --allow-unauthenticated chromium 2>&1
+        """.trimIndent()
+
+        val dlCode = runInPrefix(downloadCmd, onOutput = { onProgress(it) })
+        if (dlCode != 0) {
+            Log.e(TAG, "apt-get download chromium failed with code $dlCode")
+        }
+
+        onProgress("Extracting Chromium…")
+        val extractCmd = """
+            cd $prefix/tmp &&
+            mkdir -p _chromium_stage &&
+            for deb in chromium*.deb; do
+                [ -f "${'$'}deb" ] && echo "Extracting ${'$'}deb..." && dpkg-deb -x "${'$'}deb" _chromium_stage/ 2>&1
+            done &&
+            if [ -d "_chromium_stage/data/data/com.termux/files/usr" ]; then
+                cp -a _chromium_stage/data/data/com.termux/files/usr/* "$prefix/" 2>&1
+            elif [ -d "_chromium_stage/usr" ]; then
+                cp -a _chromium_stage/usr/* "$prefix/" 2>&1
+            fi &&
+            rm -rf _chromium_stage chromium*.deb 2>/dev/null
+            echo "Chromium installed"
+        """.trimIndent()
+
+        val extractCode = runInPrefix(extractCmd, onOutput = { onProgress(it) })
+        if (extractCode != 0) {
+            Log.e(TAG, "Chromium extract failed with code $extractCode")
+            return false
+        }
+
+        return isChromiumInstalled()
     }
 
     // ── OpenClaw ─────────────────────────────────────────────────────────────
@@ -1393,6 +1448,10 @@ WEOF
 
         stopOpenClaw()
         stopProxy()
+        stopAntigravityPlaceholder()
+        stopChromium()
+        stopHermesPlaceholder()
+        stopClaudePlaceholder()
         Log.i(TAG, "Server stopped")
     }
 
@@ -1401,6 +1460,170 @@ WEOF
         openClawGatewayProcess = null
         openClawControlUiProcess?.destroy()
         openClawControlUiProcess = null
+    }
+
+    fun startAntigravityPlaceholder(): Boolean {
+        if (antigravityProcess != null) {
+            Log.i(TAG, "Antigravity placeholder already running")
+            return true
+        }
+
+        val paths = BootstrapInstaller.getPaths(context)
+        val env = buildEnvironment(paths)
+        val shell = "${paths.prefixDir}/bin/sh"
+        val command = "exec python3 -m http.server $ANTIGRAVITY_PORT --bind 127.0.0.1"
+
+        Log.i(TAG, "Starting antigravity placeholder: $command")
+
+        val pb = ProcessBuilder(shell, "-c", command)
+        pb.environment().clear()
+        pb.environment().putAll(env)
+        pb.directory(File(paths.homeDir))
+        pb.redirectErrorStream(true)
+
+        try {
+            antigravityProcess = pb.start()
+            Thread {
+                val reader = BufferedReader(InputStreamReader(antigravityProcess!!.inputStream))
+                var line = reader.readLine()
+                while (line != null) {
+                    Log.d(TAG, "[antigravity] $line")
+                    line = reader.readLine()
+                }
+            }.start()
+            return true
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to start antigravity placeholder", e)
+            return false
+        }
+    }
+
+    private fun stopAntigravityPlaceholder() {
+        antigravityProcess?.destroy()
+        antigravityProcess = null
+    }
+
+    fun startHermesPlaceholder(): Boolean {
+        if (hermesProcess != null) {
+            Log.i(TAG, "Hermes placeholder already running")
+            return true
+        }
+
+        val paths = BootstrapInstaller.getPaths(context)
+        val env = buildEnvironment(paths)
+        val shell = "${paths.prefixDir}/bin/sh"
+        val command = "exec python3 -m http.server $HERMES_PORT --bind 127.0.0.1"
+
+        Log.i(TAG, "Starting Hermes placeholder: $command")
+
+        val pb = ProcessBuilder(shell, "-c", command)
+        pb.environment().clear()
+        pb.environment().putAll(env)
+        pb.directory(File(paths.homeDir))
+        pb.redirectErrorStream(true)
+
+        try {
+            hermesProcess = pb.start()
+            Thread {
+                val reader = BufferedReader(InputStreamReader(hermesProcess!!.inputStream))
+                var line = reader.readLine()
+                while (line != null) {
+                    Log.d(TAG, "[hermes] $line")
+                    line = reader.readLine()
+                }
+            }.start()
+            return true
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to start Hermes placeholder", e)
+            return false
+        }
+    }
+
+    private fun stopHermesPlaceholder() {
+        hermesProcess?.destroy()
+        hermesProcess = null
+    }
+
+    fun startClaudePlaceholder(): Boolean {
+        if (claudeProcess != null) {
+            Log.i(TAG, "Claude placeholder already running")
+            return true
+        }
+
+        val paths = BootstrapInstaller.getPaths(context)
+        val env = buildEnvironment(paths)
+        val shell = "${paths.prefixDir}/bin/sh"
+        val command = "exec python3 -m http.server $CLAUDE_PORT --bind 127.0.0.1"
+
+        Log.i(TAG, "Starting Claude placeholder: $command")
+
+        val pb = ProcessBuilder(shell, "-c", command)
+        pb.environment().clear()
+        pb.environment().putAll(env)
+        pb.directory(File(paths.homeDir))
+        pb.redirectErrorStream(true)
+
+        try {
+            claudeProcess = pb.start()
+            Thread {
+                val reader = BufferedReader(InputStreamReader(claudeProcess!!.inputStream))
+                var line = reader.readLine()
+                while (line != null) {
+                    Log.d(TAG, "[claude] $line")
+                    line = reader.readLine()
+                }
+            }.start()
+            return true
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to start Claude placeholder", e)
+            return false
+        }
+    }
+
+    private fun stopClaudePlaceholder() {
+        claudeProcess?.destroy()
+        claudeProcess = null
+    }
+
+    fun startChromium(): Boolean {
+        if (chromiumProcess != null) {
+            Log.i(TAG, "Chromium already running")
+            return true
+        }
+
+        val paths = BootstrapInstaller.getPaths(context)
+        val env = buildEnvironment(paths)
+        val shell = "${paths.prefixDir}/bin/sh"
+        val command = "exec chromium --headless --no-sandbox --disable-dev-shm-usage --remote-debugging-port=$CHROMIUM_PORT --user-data-dir=${paths.homeDir}/.anyclaw/chrome-profile"
+
+        Log.i(TAG, "Starting Chromium: $command")
+
+        val pb = ProcessBuilder(shell, "-c", command)
+        pb.environment().clear()
+        pb.environment().putAll(env)
+        pb.directory(File(paths.homeDir))
+        pb.redirectErrorStream(true)
+
+        try {
+            chromiumProcess = pb.start()
+            Thread {
+                val reader = BufferedReader(InputStreamReader(chromiumProcess!!.inputStream))
+                var line = reader.readLine()
+                while (line != null) {
+                    Log.d(TAG, "[chromium] $line")
+                    line = reader.readLine()
+                }
+            }.start()
+            return true
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to start Chromium", e)
+            return false
+        }
+    }
+
+    private fun stopChromium() {
+        chromiumProcess?.destroy()
+        chromiumProcess = null
     }
 
     // ── Helpers ──────────────────────────────────────────────────────────────
@@ -1433,6 +1656,16 @@ WEOF
         workspaceDir.mkdirs()
         runInPrefix("cd ${workspaceDir.absolutePath} && git init 2>&1")
         Log.i(TAG, "Created default workspace at $workspaceDir")
+    }
+
+    fun ensureNexusConfig() {
+        val paths = BootstrapInstaller.getPaths(context)
+        val anyclawDir = File(paths.homeDir, ".anyclaw")
+        anyclawDir.mkdirs()
+        val nexusFile = File(anyclawDir, "nexus.json")
+        val content = """{"BROWSER_CDP_ENDPOINT": "http://127.0.0.1:$CHROMIUM_PORT"}"""
+        nexusFile.writeText(content)
+        Log.i(TAG, "Wrote nexus config to $nexusFile")
     }
 
     fun ensureFullAccessConfig() {

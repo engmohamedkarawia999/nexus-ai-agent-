@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/navigation_codex"
+        android:icon="@android:drawable/ic_menu_edit"
+        android:title="Codex" />
+    <item
+        android:id="@+id/navigation_openclaw"
+        android:icon="@android:drawable/ic_menu_preferences"
+        android:title="OpenClaw" />
+    <item
+        android:id="@+id/navigation_antigravity"
+        android:icon="@android:drawable/ic_menu_camera"
+        android:title="Antigravity" />
+    <item
+        android:id="@+id/navigation_claude"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="Claude Code" />
+</menu>
