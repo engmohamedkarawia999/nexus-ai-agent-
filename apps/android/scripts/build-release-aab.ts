@@ -132,8 +132,8 @@ async function main() {
     throw new Error("Android version bump produced no change");
   }
 
-  console.log(`Android versionName -> ${nextVersion.versionName}`);
-  console.log(`Android versionCode -> ${nextVersion.versionCode}`);
+  console.info(`Android versionName -> ${nextVersion.versionName}`);
+  console.info(`Android versionCode -> ${nextVersion.versionCode}`);
 
   await Bun.write(buildGradlePath, updatedText);
   await $`mkdir -p ${releaseOutputDir}`;
@@ -155,8 +155,8 @@ async function main() {
     await verifyBundleSignature(outputPath);
     const hash = await sha256Hex(outputPath);
 
-    console.log(`Signed AAB (${variant.flavorName}): ${outputPath}`);
-    console.log(`SHA-256 (${variant.flavorName}): ${hash}`);
+    console.info(`Signed AAB (${variant.flavorName}): ${outputPath}`);
+    console.info(`SHA-256 (${variant.flavorName}): ${hash}`);
   }
 }
 
