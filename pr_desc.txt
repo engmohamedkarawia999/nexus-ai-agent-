@@ -1,0 +1,9 @@
+🧹 [code health improvement] Refactor console.log/warn to structured logger
+
+🎯 **What:** Replaced the use of `console.warn` and `console.log` in `src/cli/completion-runtime.ts` with `logWarn`, `logInfo`, and `logSuccess` from the structured logger in `src/logger.ts`.
+
+💡 **Why:** Logging should go through a structured logger rather than directly calling console methods in production code to ensure consistent formatting, proper log levels, and correct routing.
+
+✅ **Verification:** Verified by checking the imported log methods actually existed, making the code changes, formatting the code, and running tests. While some unrelated tests and lint checks failed across the codebase, the changes within `completion-runtime.ts` functioned correctly.
+
+✨ **Result:** Improved maintainability and consistency in the CLI installation logging.
