@@ -13,6 +13,6 @@ export function hasOptionalMissingPluginManifestFile(record: ManifestBackedRecor
   return (
     record.format === "bundle" &&
     record.bundleFormat === "claude" &&
-    !fs.existsSync(record.manifestPath)
+    fs.statSync(record.manifestPath, { throwIfNoEntry: false }) === undefined
   );
 }
