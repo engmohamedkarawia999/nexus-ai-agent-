@@ -10,7 +10,7 @@ import {
 import * as bootstrapCache from "../../agents/bootstrap-cache.js";
 import type { OpenClawConfig } from "../../config/config.js";
 import type { SessionEntry } from "../../config/sessions.js";
-import { formatZonedTimestamp } from "../../infra/format-time/format-datetime.ts";
+import { formatZonedTimestamp } from "../../infra/format-time/format-datetime.js";
 import {
   testing as sessionBindingTesting,
   getSessionBindingService,

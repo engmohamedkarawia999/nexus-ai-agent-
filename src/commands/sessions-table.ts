@@ -6,7 +6,7 @@
  */
 import { theme } from "../../packages/terminal-core/src/theme.js";
 import type { SessionEntry } from "../config/sessions.js";
-import { formatTimeAgo } from "../infra/format-time/format-relative.ts";
+import { formatTimeAgo } from "../infra/format-time/format-relative.js";
 
 /** Display row derived from a persisted session entry. */
 export type SessionDisplayRow = {
