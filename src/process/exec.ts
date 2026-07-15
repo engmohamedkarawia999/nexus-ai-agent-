@@ -162,19 +162,6 @@ function resolveChildProcessInvocation(params: {
   };
 }
 
-export function shouldSpawnWithShell(params: {
-  resolvedCommand: string;
-  platform: NodeJS.Platform;
-}): boolean {
-  // SECURITY: never enable `shell` for argv-based execution.
-  // `shell` routes through cmd.exe on Windows, which turns untrusted argv values
-  // (like chat prompts passed as CLI args) into command-injection primitives.
-  // If you need a shell, use an explicit shell-wrapper argv (e.g. `cmd.exe /c ...`)
-  // and validate/escape at the call site.
-  void params;
-  return false;
-}
-
 // Simple promise-wrapped execFile with optional verbosity logging.
 export async function runExec(
   command: string,
@@ -395,9 +382,12 @@ export async function runCommandWithTimeout(
     env: resolvedEnv,
     windowsHide: invocation.windowsHide,
     windowsVerbatimArguments: invocation.windowsVerbatimArguments,
-    ...(shouldSpawnWithShell({ resolvedCommand: invocation.command, platform: process.platform })
-      ? { shell: true }
-      : {}),
+    // SECURITY: never enable `shell` for argv-based execution.
+    // `shell` routes through cmd.exe on Windows, which turns untrusted argv values
+    // (like chat prompts passed as CLI args) into command-injection primitives.
+    // If you need a shell, use an explicit shell-wrapper argv (e.g. `cmd.exe /c ...`)
+    // and validate/escape at the call site.
+    shell: false,
   });
   // Spawn with inherited stdin (TTY) so interactive tools stay usable when needed.
   return await new Promise((resolve, reject) => {

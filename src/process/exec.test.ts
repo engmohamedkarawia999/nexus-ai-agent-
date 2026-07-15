@@ -11,7 +11,6 @@ let attachChildProcessBridge: typeof import("./child-process-bridge.js").attachC
 let resolveCommandEnv: typeof import("./exec.js").resolveCommandEnv;
 let resolveProcessExitCode: typeof import("./exec.js").resolveProcessExitCode;
 let runCommandWithTimeout: typeof import("./exec.js").runCommandWithTimeout;
-let shouldSpawnWithShell: typeof import("./exec.js").shouldSpawnWithShell;
 
 async function loadExecModules(options?: { mockSpawn?: boolean }) {
   vi.resetModules();
@@ -28,7 +27,7 @@ async function loadExecModules(options?: { mockSpawn?: boolean }) {
     vi.doUnmock("node:child_process");
   }
   ({ attachChildProcessBridge } = await import("./child-process-bridge.js"));
-  ({ resolveCommandEnv, resolveProcessExitCode, runCommandWithTimeout, shouldSpawnWithShell } =
+  ({ resolveCommandEnv, resolveProcessExitCode, runCommandWithTimeout } =
     await import("./exec.js"));
 }
 
@@ -90,15 +89,6 @@ describe("runCommandWithTimeout", () => {
   afterEach(() => {
     vi.useRealTimers();
     vi.doUnmock("node:child_process");
-  });
-
-  it("never enables shell execution (Windows cmd.exe injection hardening)", () => {
-    expect(
-      shouldSpawnWithShell({
-        resolvedCommand: "npm.cmd",
-        platform: "win32",
-      }),
-    ).toBe(false);
   });
 
   it("merges custom env with base env and drops undefined values", () => {
