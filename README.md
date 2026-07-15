@@ -59,15 +59,15 @@ In March 2026, Anthropic's Claude Code had its [full source code accidentally le
 
 **We ported it to Android.** It now runs inside AnyClaw alongside OpenClaw and Codex:
 
-| | What | Description |
-|---|---|---|
-| 🦀 | **Claw Code / OpenClaude** | Claude Code architecture — 19 tools, 15 slash commands, multi-agent swarms, MCP support |
-| 🔧 | **19 Built-in Tools** | File I/O, shell execution, Git operations, web scraping, notebook editing — permission-gated |
-| 🧠 | **Query Engine** | LLM API calls, response streaming, caching, multi-step orchestration |
-| 🔌 | **MCP Integration** | Model Context Protocol with 6 transport types — connect external tool servers |
-| 👥 | **Multi-Agent Swarms** | Spawn sub-agents to parallelize tasks in isolated contexts |
-| 🔮 | **Provider Agnostic** | Claude, OpenAI, local models — not locked to Anthropic |
-| ⚡ | **Rust Core** | 6-crate workspace, 16 runtime modules, native aarch64-musl binary |
+|     | What                       | Description                                                                                  |
+| --- | -------------------------- | -------------------------------------------------------------------------------------------- |
+| 🦀  | **Claw Code / OpenClaude** | Claude Code architecture — 19 tools, 15 slash commands, multi-agent swarms, MCP support      |
+| 🔧  | **19 Built-in Tools**      | File I/O, shell execution, Git operations, web scraping, notebook editing — permission-gated |
+| 🧠  | **Query Engine**           | LLM API calls, response streaming, caching, multi-step orchestration                         |
+| 🔌  | **MCP Integration**        | Model Context Protocol with 6 transport types — connect external tool servers                |
+| 👥  | **Multi-Agent Swarms**     | Spawn sub-agents to parallelize tasks in isolated contexts                                   |
+| 🔮  | **Provider Agnostic**      | Claude, OpenAI, local models — not locked to Anthropic                                       |
+| ⚡  | **Rust Core**              | 6-crate workspace, 16 runtime modules, native aarch64-musl binary                            |
 
 ---
 
@@ -94,18 +94,18 @@ In March 2026, Anthropic's Claude Code had its [full source code accidentally le
 
 ## 🌍 What Can You Do?
 
-| | Feature | Description |
-|---|---|---|
-| 🦞 | **OpenClaw Dashboard** | Full Control UI — chat, agents, sessions, skills, Canvas. Runs locally on your device |
-| 💬 | **Codex Chat** | Conversational coding agent with streaming responses and reasoning visibility |
-| 🦀 | **Claude Code (OpenClaude)** | Full Claw Code agent — 19 tools, query engine, MCP, multi-agent swarms |
-| 🐧 | **Embedded Linux** | Complete Termux-derived userland — sh, apt, Node.js, Python, SSL certs |
-| ⚡ | **Execute Commands** | All three agents run shell commands in the embedded Linux environment |
-| 🧵 | **Multi-Thread Sessions** | Parallel conversations, each with its own context and working directory |
-| 🔓 | **Full Auto-Approval** | No permission popups — `danger-full-access` mode by default |
-| 🔋 | **Background Execution** | Foreground service keeps everything alive when you switch apps |
-| 🔑 | **OAuth Login** | One-time browser-based auth — shared between all agents |
-| 📴 | **Offline Bootstrap** | Linux environment extracted from APK — works without internet after setup |
+|     | Feature                      | Description                                                                           |
+| --- | ---------------------------- | ------------------------------------------------------------------------------------- |
+| 🦞  | **OpenClaw Dashboard**       | Full Control UI — chat, agents, sessions, skills, Canvas. Runs locally on your device |
+| 💬  | **Codex Chat**               | Conversational coding agent with streaming responses and reasoning visibility         |
+| 🦀  | **Claude Code (OpenClaude)** | Full Claw Code agent — 19 tools, query engine, MCP, multi-agent swarms                |
+| 🐧  | **Embedded Linux**           | Complete Termux-derived userland — sh, apt, Node.js, Python, SSL certs                |
+| ⚡  | **Execute Commands**         | All three agents run shell commands in the embedded Linux environment                 |
+| 🧵  | **Multi-Thread Sessions**    | Parallel conversations, each with its own context and working directory               |
+| 🔓  | **Full Auto-Approval**       | No permission popups — `danger-full-access` mode by default                           |
+| 🔋  | **Background Execution**     | Foreground service keeps everything alive when you switch apps                        |
+| 🔑  | **OAuth Login**              | One-time browser-based auth — shared between all agents                               |
+| 📴  | **Offline Bootstrap**        | Linux environment extracted from APK — works without internet after setup             |
 
 ---
 
@@ -256,18 +256,18 @@ clawcode-android/                     # Claw Code / OpenClaude (Python + Rust)
 
 ## 🧬 Tech Stack
 
-| Layer       | Technology                      | Version        |
-| ----------- | ------------------------------- | -------------- |
-| 🦞 AI Gateway  | OpenClaw                    | 2026.2.21-2    |
-| 💻 AI Agent    | OpenAI Codex CLI             | 0.104.0        |
-| 🦀 AI Agent    | Claw Code / OpenClaude       | latest         |
-| 🧠 Model       | gpt-5.3-codex (via Codex OAuth) | —           |
-| 🔮 LLM Support | Provider-agnostic (Claude, OpenAI, local) | — |
-| ⚙️ Runtime     | Node.js (via Termux)          | 24.13.0        |
-| 🔧 Build Tools | Clang/LLVM, CMake, Make, LLD  | 21.1.8 / 4.2.3 |
-| 🖥️ Frontend    | Vue.js 3 + Vite + TailwindCSS | 3.x           |
-| 📱 Android     | Kotlin + WebView              | 2.1.0          |
-| 🐧 Linux       | Termux bootstrap (aarch64)    | —              |
+| Layer          | Technology                                | Version        |
+| -------------- | ----------------------------------------- | -------------- |
+| 🦞 AI Gateway  | OpenClaw                                  | 2026.2.21-2    |
+| 💻 AI Agent    | OpenAI Codex CLI                          | 0.104.0        |
+| 🦀 AI Agent    | Claw Code / OpenClaude                    | latest         |
+| 🧠 Model       | gpt-5.3-codex (via Codex OAuth)           | —              |
+| 🔮 LLM Support | Provider-agnostic (Claude, OpenAI, local) | —              |
+| ⚙️ Runtime     | Node.js (via Termux)                      | 24.13.0        |
+| 🔧 Build Tools | Clang/LLVM, CMake, Make, LLD              | 21.1.8 / 4.2.3 |
+| 🖥️ Frontend    | Vue.js 3 + Vite + TailwindCSS             | 3.x            |
+| 📱 Android     | Kotlin + WebView                          | 2.1.0          |
+| 🐧 Linux       | Termux bootstrap (aarch64)                | —              |
 
 ---
 
@@ -299,7 +299,7 @@ clawcode-android/                     # Claw Code / OpenClaude (Python + Rust)
 <div align="center">
 
 **Three AI agents. One APK. Your pocket.** 🔬
-*They leaked Claude Code. We put it on a phone.* 😏
+_They leaked Claude Code. We put it on a phone._ 😏
 
 </div>
 

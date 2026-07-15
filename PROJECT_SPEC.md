@@ -46,17 +46,17 @@
 
 ## Tech Stack
 
-| Layer | Technology | Version |
-|---|---|---|
-| Frontend framework | Vue 3 (Composition API, `<script setup>`) | ^3.5 |
-| Routing | Vue Router 4 | ^4.6 |
-| Styling | Tailwind CSS 4 (via `@tailwindcss/vite`) | ^4.1 |
-| Build tool | Vite 6 | ^6.1 |
-| CLI build | tsup 8 | ^8.4 |
-| Type checking | TypeScript 5, vue-tsc 2 | ^5.7 / ^2.2 |
-| Server | Express 5 | ^5.1 |
-| CLI framework | Commander 13 | ^13.1 |
-| Runtime | Node.js >= 18 | — |
+| Layer              | Technology                                | Version     |
+| ------------------ | ----------------------------------------- | ----------- |
+| Frontend framework | Vue 3 (Composition API, `<script setup>`) | ^3.5        |
+| Routing            | Vue Router 4                              | ^4.6        |
+| Styling            | Tailwind CSS 4 (via `@tailwindcss/vite`)  | ^4.1        |
+| Build tool         | Vite 6                                    | ^6.1        |
+| CLI build          | tsup 8                                    | ^8.4        |
+| Type checking      | TypeScript 5, vue-tsc 2                   | ^5.7 / ^2.2 |
+| Server             | Express 5                                 | ^5.1        |
+| CLI framework      | Commander 13                              | ^13.1       |
+| Runtime            | Node.js >= 18                             | —           |
 
 ## Project Structure
 
@@ -112,56 +112,56 @@ codex-web-local/
 
 ### Implemented
 
-| Feature | Description |
-|---|---|
-| Thread management | List, create, archive, select threads; resume inactive threads on demand |
-| Chat conversation | Send messages, view full conversation history with user/assistant/system roles |
-| Real-time streaming | SSE-based live updates for agent messages, reasoning text, and turn lifecycle |
-| Model selection | Dropdown to choose from available models (`model/list` RPC) |
-| Reasoning effort | Configurable reasoning effort level (none → xhigh) |
-| Turn interrupt | Stop in-progress agent turns |
-| Server request handling | Approve/reject server-initiated requests (command approvals, file changes, tool calls) |
-| Project grouping | Threads organized by working directory (project) |
-| Project customization | Rename, reorder, remove projects (persisted to localStorage) |
-| Unread indicators | Track read/unread state per thread |
-| Auto-refresh | Optional 4-second polling with visual countdown |
-| Collapsible sidebar | Resizable (260–620px), toggle with Ctrl/Cmd+B |
-| Scroll state persistence | Remember scroll position per thread across navigation |
-| Password auth | Optional password protection with auto-generated passwords in production |
-| New thread creation | "Let's build" hero view with folder selector |
-| Live overlay | Reasoning text, activity labels, and error messages during agent work |
-| Turn duration display | "Worked for Xm Ys" summary after turn completion |
+| Feature                  | Description                                                                            |
+| ------------------------ | -------------------------------------------------------------------------------------- |
+| Thread management        | List, create, archive, select threads; resume inactive threads on demand               |
+| Chat conversation        | Send messages, view full conversation history with user/assistant/system roles         |
+| Real-time streaming      | SSE-based live updates for agent messages, reasoning text, and turn lifecycle          |
+| Model selection          | Dropdown to choose from available models (`model/list` RPC)                            |
+| Reasoning effort         | Configurable reasoning effort level (none → xhigh)                                     |
+| Turn interrupt           | Stop in-progress agent turns                                                           |
+| Server request handling  | Approve/reject server-initiated requests (command approvals, file changes, tool calls) |
+| Project grouping         | Threads organized by working directory (project)                                       |
+| Project customization    | Rename, reorder, remove projects (persisted to localStorage)                           |
+| Unread indicators        | Track read/unread state per thread                                                     |
+| Auto-refresh             | Optional 4-second polling with visual countdown                                        |
+| Collapsible sidebar      | Resizable (260–620px), toggle with Ctrl/Cmd+B                                          |
+| Scroll state persistence | Remember scroll position per thread across navigation                                  |
+| Password auth            | Optional password protection with auto-generated passwords in production               |
+| New thread creation      | "Let's build" hero view with folder selector                                           |
+| Live overlay             | Reasoning text, activity labels, and error messages during agent work                  |
+| Turn duration display    | "Worked for Xm Ys" summary after turn completion                                       |
 
 ### Not Yet Implemented
 
 Based on the app-server protocol (`documentation/APP_SERVER_DOCUMENTATION.md`), the following capabilities are available in the protocol but not yet surfaced in the UI:
 
-| Feature | Relevant RPC Methods |
-|---|---|
-| Thread forking | `thread/fork` |
-| Thread rollback | `thread/rollback` |
-| Thread naming | `thread/name/set` |
-| Thread unarchiving | `thread/unarchive` |
-| Context compaction | `thread/compact/start` |
-| Code review | `review/start` |
-| Skills management | `skills/list`, `skills/remote/read`, `skills/remote/write`, `skills/config/write` |
-| Apps management | `app/list` |
-| MCP server status | `mcpServerStatus/list`, `config/mcpServer/reload` |
-| Account management | `account/login/start`, `account/logout`, `account/read`, `account/rateLimits/read` |
-| Configuration UI | `config/read`, `config/value/write`, `config/batchWrite`, `configRequirements/read` |
-| Command execution | `command/exec` |
-| Git diff view | `gitDiffToRemote` |
-| Fuzzy file search | `fuzzyFileSearch`, session-based search |
-| Feedback upload | `feedback/upload` |
-| Collaboration modes | `collaborationMode/list` |
-| Experimental features | `experimentalFeature/list` |
-| Turn diff view | `turn/diff/updated` notification |
-| Turn plan view | `turn/plan/updated` notification |
-| Token usage display | `thread/tokenUsage/updated` notification |
-| Command output streaming | `item/commandExecution/outputDelta` notification |
-| File change output | `item/fileChange/outputDelta` notification |
-| MCP tool call progress | `item/mcpToolCall/progress` notification |
-| Terminal interaction | `item/commandExecution/terminalInteraction` notification |
+| Feature                  | Relevant RPC Methods                                                                |
+| ------------------------ | ----------------------------------------------------------------------------------- |
+| Thread forking           | `thread/fork`                                                                       |
+| Thread rollback          | `thread/rollback`                                                                   |
+| Thread naming            | `thread/name/set`                                                                   |
+| Thread unarchiving       | `thread/unarchive`                                                                  |
+| Context compaction       | `thread/compact/start`                                                              |
+| Code review              | `review/start`                                                                      |
+| Skills management        | `skills/list`, `skills/remote/read`, `skills/remote/write`, `skills/config/write`   |
+| Apps management          | `app/list`                                                                          |
+| MCP server status        | `mcpServerStatus/list`, `config/mcpServer/reload`                                   |
+| Account management       | `account/login/start`, `account/logout`, `account/read`, `account/rateLimits/read`  |
+| Configuration UI         | `config/read`, `config/value/write`, `config/batchWrite`, `configRequirements/read` |
+| Command execution        | `command/exec`                                                                      |
+| Git diff view            | `gitDiffToRemote`                                                                   |
+| Fuzzy file search        | `fuzzyFileSearch`, session-based search                                             |
+| Feedback upload          | `feedback/upload`                                                                   |
+| Collaboration modes      | `collaborationMode/list`                                                            |
+| Experimental features    | `experimentalFeature/list`                                                          |
+| Turn diff view           | `turn/diff/updated` notification                                                    |
+| Turn plan view           | `turn/plan/updated` notification                                                    |
+| Token usage display      | `thread/tokenUsage/updated` notification                                            |
+| Command output streaming | `item/commandExecution/outputDelta` notification                                    |
+| File change output       | `item/fileChange/outputDelta` notification                                          |
+| MCP tool call progress   | `item/mcpToolCall/progress` notification                                            |
+| Terminal interaction     | `item/commandExecution/terminalInteraction` notification                            |
 
 ### Planned: Thread Forking
 
@@ -200,14 +200,14 @@ Forking creates a new thread from an existing thread so users can branch the con
 
 ### HTTP Endpoints (Bridge)
 
-| Method | Path | Purpose |
-|---|---|---|
-| POST | `/codex-api/rpc` | JSON-RPC proxy — forwards `{ method, params }` to app-server |
-| POST | `/codex-api/server-requests/respond` | Reply to server-initiated requests |
-| GET | `/codex-api/server-requests/pending` | List pending server requests |
-| GET | `/codex-api/meta/methods` | Discover available RPC methods |
-| GET | `/codex-api/meta/notifications` | Discover available notification types |
-| GET | `/codex-api/events` | SSE stream for real-time notifications |
+| Method | Path                                 | Purpose                                                      |
+| ------ | ------------------------------------ | ------------------------------------------------------------ |
+| POST   | `/codex-api/rpc`                     | JSON-RPC proxy — forwards `{ method, params }` to app-server |
+| POST   | `/codex-api/server-requests/respond` | Reply to server-initiated requests                           |
+| GET    | `/codex-api/server-requests/pending` | List pending server requests                                 |
+| GET    | `/codex-api/meta/methods`            | Discover available RPC methods                               |
+| GET    | `/codex-api/meta/notifications`      | Discover available notification types                        |
+| GET    | `/codex-api/events`                  | SSE stream for real-time notifications                       |
 
 ### Bridge → App-Server
 
@@ -221,34 +221,34 @@ Communication uses newline-delimited JSON-RPC 2.0 over stdin/stdout of the `code
 
 ### RPC Methods Used by the Frontend
 
-| Method | Purpose |
-|---|---|
-| `initialize` | Handshake with app-server (automatic) |
-| `thread/list` | Fetch all non-archived threads |
-| `thread/read` | Fetch thread detail with turns and items |
-| `thread/start` | Create a new thread |
-| `thread/resume` | Resume an inactive thread |
-| `thread/archive` | Archive a thread |
-| `turn/start` | Send a user message and start agent turn |
-| `turn/interrupt` | Interrupt an in-progress turn |
-| `model/list` | List available models |
-| `config/read` | Read current model and reasoning effort |
+| Method           | Purpose                                  |
+| ---------------- | ---------------------------------------- |
+| `initialize`     | Handshake with app-server (automatic)    |
+| `thread/list`    | Fetch all non-archived threads           |
+| `thread/read`    | Fetch thread detail with turns and items |
+| `thread/start`   | Create a new thread                      |
+| `thread/resume`  | Resume an inactive thread                |
+| `thread/archive` | Archive a thread                         |
+| `turn/start`     | Send a user message and start agent turn |
+| `turn/interrupt` | Interrupt an in-progress turn            |
+| `model/list`     | List available models                    |
+| `config/read`    | Read current model and reasoning effort  |
 
 ### Notifications Handled by the Frontend
 
-| Notification | Action |
-|---|---|
-| `turn/started` | Mark thread in-progress, show "Thinking" |
-| `turn/completed` | Mark complete, show duration summary |
-| `item/started` | Update activity label (Thinking / Writing) |
-| `item/completed` | Finalize agent message or reasoning |
-| `item/agentMessage/delta` | Append to live agent message text |
-| `item/reasoning/summaryTextDelta` | Append to live reasoning overlay |
-| `item/reasoning/summaryPartAdded` | Insert reasoning section break |
-| `server/request` | Show pending approval in UI |
-| `server/request/resolved` | Remove resolved request from UI |
-| `error` | Display error notification |
-| `thread/name/updated` | (Queued for thread list refresh) |
+| Notification                      | Action                                     |
+| --------------------------------- | ------------------------------------------ |
+| `turn/started`                    | Mark thread in-progress, show "Thinking"   |
+| `turn/completed`                  | Mark complete, show duration summary       |
+| `item/started`                    | Update activity label (Thinking / Writing) |
+| `item/completed`                  | Finalize agent message or reasoning        |
+| `item/agentMessage/delta`         | Append to live agent message text          |
+| `item/reasoning/summaryTextDelta` | Append to live reasoning overlay           |
+| `item/reasoning/summaryPartAdded` | Insert reasoning section break             |
+| `server/request`                  | Show pending approval in UI                |
+| `server/request/resolved`         | Remove resolved request from UI            |
+| `error`                           | Display error notification                 |
+| `thread/name/updated`             | (Queued for thread list refresh)           |
 
 ## State Management
 
@@ -269,15 +269,15 @@ All frontend state is managed by `useDesktopState()` — a single Vue composable
 
 ### Persistence (localStorage)
 
-| Key | Data |
-|---|---|
-| `codex-web-local.thread-read-state.v1` | Per-thread read timestamps |
-| `codex-web-local.thread-scroll-state.v1` | Per-thread scroll positions |
-| `codex-web-local.selected-thread-id.v1` | Last selected thread |
-| `codex-web-local.project-order.v1` | Custom project ordering |
-| `codex-web-local.project-display-name.v1` | Custom project names |
-| `codex-web-local.auto-refresh-enabled.v1` | Auto-refresh preference |
-| `codex-web-local.sidebar-collapsed.v1` | Sidebar collapse state |
+| Key                                       | Data                        |
+| ----------------------------------------- | --------------------------- |
+| `codex-web-local.thread-read-state.v1`    | Per-thread read timestamps  |
+| `codex-web-local.thread-scroll-state.v1`  | Per-thread scroll positions |
+| `codex-web-local.selected-thread-id.v1`   | Last selected thread        |
+| `codex-web-local.project-order.v1`        | Custom project ordering     |
+| `codex-web-local.project-display-name.v1` | Custom project names        |
+| `codex-web-local.auto-refresh-enabled.v1` | Auto-refresh preference     |
+| `codex-web-local.sidebar-collapsed.v1`    | Sidebar collapse state      |
 
 ### Event Processing Pipeline
 
@@ -288,12 +288,12 @@ All frontend state is managed by `useDesktopState()` — a single Vue composable
 
 ## Routing
 
-| Route | Path | Behavior |
-|---|---|---|
-| Home | `/` | New thread creation view with folder selector |
-| Thread | `/thread/:threadId` | Thread conversation view |
-| Redirect | `/new-thread` | Redirects to Home |
-| Fallback | `/:pathMatch(.*)*` | Redirects to Home |
+| Route    | Path                | Behavior                                      |
+| -------- | ------------------- | --------------------------------------------- |
+| Home     | `/`                 | New thread creation view with folder selector |
+| Thread   | `/thread/:threadId` | Thread conversation view                      |
+| Redirect | `/new-thread`       | Redirects to Home                             |
+| Fallback | `/:pathMatch(.*)*`  | Redirects to Home                             |
 
 Bidirectional sync between `selectedThreadId` state and URL is handled via Vue `watch`ers in `App.vue`.
 
@@ -306,13 +306,13 @@ Bidirectional sync between `selectedThreadId` state and URL is handled via Vue `
 
 ### Scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start Vite dev server (port 5173) |
-| `npm run build` | Type-check + build frontend + build CLI |
-| `npm run build:frontend` | `vue-tsc --noEmit && vite build` |
-| `npm run build:cli` | `tsup` (builds CLI to `dist-cli/`) |
-| `npm run preview` | Preview production build |
+| Command                  | Description                             |
+| ------------------------ | --------------------------------------- |
+| `npm run dev`            | Start Vite dev server (port 5173)       |
+| `npm run build`          | Type-check + build frontend + build CLI |
+| `npm run build:frontend` | `vue-tsc --noEmit && vite build`        |
+| `npm run build:cli`      | `tsup` (builds CLI to `dist-cli/`)      |
+| `npm run preview`        | Preview production build                |
 
 ### Dev Mode
 
