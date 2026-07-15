@@ -10,7 +10,7 @@ import {
   formatUtcTimestamp,
   formatZonedTimestamp,
   resolveTimezone,
-} from "../../infra/format-time/format-datetime.ts";
+} from "../../infra/format-time/format-datetime.js";
 import { isExecCompletionEvent } from "../../infra/heartbeat-events-filter.js";
 import {
   consumeSelectedSystemEventEntries,
