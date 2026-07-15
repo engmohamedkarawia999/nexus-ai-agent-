@@ -1,5 +1,5 @@
 // Normalizes preserved environment-variable config for subprocess launches.
-import { isPlainObject } from "../infra/plain-object.js";
+import { isRecord as isPlainObject } from "@openclaw/normalization-core/record-coerce";
 
 /**
  * Preserves `${VAR}` environment variable references during config write-back.

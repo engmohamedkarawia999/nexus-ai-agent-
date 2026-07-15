@@ -1,5 +1,5 @@
 // Applies JSON merge-patch updates to config-like objects.
-import { isPlainObject } from "../infra/plain-object.js";
+import { isRecord as isPlainObject } from "@openclaw/normalization-core/record-coerce";
 import { isBlockedObjectKey } from "./prototype-keys.js";
 
 type PlainObject = Record<string, unknown>;
