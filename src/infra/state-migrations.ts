@@ -1649,18 +1649,24 @@ async function runLegacyMigrationPlans(
             const liveKeys = new Set((await store.entries()).map(({ key }) => key));
             const missingKey = findMissingKey(nextExpectedKeys, liveKeys);
             if (missingKey) {
+              const rollbackPromises: Promise<unknown>[] = [];
               for (const changedKey of changedKeys.toReversed()) {
                 if (existingValuesByKey.has(changedKey)) {
-                  await store.register(changedKey, existingValuesByKey.get(changedKey));
+                  rollbackPromises.push(
+                    store.register(changedKey, existingValuesByKey.get(changedKey)),
+                  );
                 } else {
-                  await store.delete(changedKey);
+                  rollbackPromises.push(store.delete(changedKey));
                 }
               }
               if (existingValuesByKey.has(entry.targetKey)) {
-                await store.register(entry.targetKey, existingValuesByKey.get(entry.targetKey));
+                rollbackPromises.push(
+                  store.register(entry.targetKey, existingValuesByKey.get(entry.targetKey)),
+                );
               } else {
-                await store.delete(entry.targetKey);
+                rollbackPromises.push(store.delete(entry.targetKey));
               }
+              await Promise.all(rollbackPromises);
               warnings.push(
                 `Stopped migrating ${plan.label} because plugin state cap evicted ${missingKey}; left legacy source in place`,
               );
