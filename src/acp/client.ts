@@ -14,6 +14,7 @@ import {
 } from "@agentclientprotocol/sdk";
 import { normalizeOptionalString } from "@openclaw/normalization-core/string-coerce";
 import { ensureOpenClawCliOnPath } from "../infra/path-env.js";
+import { getLogger } from "../logging/logger.js";
 import {
   buildAcpClientStripKeys,
   resolveAcpClientSpawnEnv,
@@ -84,19 +85,19 @@ function printSessionUpdate(notification: SessionNotification): void {
       return;
     }
     case "tool_call": {
-      console.log(`\n[tool] ${update.title} (${update.status})`);
+      getLogger().info(`\n[tool] ${update.title} (${update.status})`);
       return;
     }
     case "tool_call_update": {
       if (update.status) {
-        console.log(`[tool update] ${update.toolCallId}: ${update.status}`);
+        getLogger().info(`[tool update] ${update.toolCallId}: ${update.status}`);
       }
       return;
     }
     case "available_commands_update": {
       const names = update.availableCommands?.map((cmd) => `/${cmd.name}`).join(" ");
       if (names) {
-        console.log(`\n[commands] ${names}`);
+        getLogger().info(`\n[commands] ${names}`);
       }
     }
     default:

@@ -1,0 +1,6 @@
+🧹 refactor: replace console.log with structured logger in acp client
+
+🎯 **What:** Replaced `console.log` statements in `printSessionUpdate` (in `src/acp/client.ts`) with `getLogger().info(...)`.
+💡 **Why:** `console.log` should generally not be used for logging in production code. Using the structured logger improves maintainability and gives us more control over log routing.
+✅ **Verification:** Verified that tests pass via `vitest`.
+✨ **Result:** Logging in the interactive terminal now consistently flows through the core logger.
