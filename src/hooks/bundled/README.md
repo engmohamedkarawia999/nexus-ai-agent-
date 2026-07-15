@@ -195,13 +195,17 @@ Example handler:
 ```typescript
 import type { HookHandler } from "../../src/hooks/hooks.js";
 
+import { createSubsystemLogger } from "../../src/logging/subsystem.js";
+
+const log = createSubsystemLogger("my-hook");
+
 const myHandler: HookHandler = async (event) => {
   if (event.type !== "command" || event.action !== "new") {
     return;
   }
 
   // Your logic here
-  console.log("New command triggered!");
+  log.info("New command triggered!");
 
   // Optionally send message to user
   event.messages.push("✨ Hook executed!");
