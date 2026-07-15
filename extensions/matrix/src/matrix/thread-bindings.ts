@@ -205,15 +205,17 @@ async function persistBindingsSnapshot(params: {
 }): Promise<void> {
   const store = createThreadBindingStore(params);
   const liveKeys = new Set(params.bindings.map((record) => buildThreadBindingStoreKey(record)));
+  const pendingOps: Promise<any>[] = [];
   for (const entry of await store.entries()) {
     const record = normalizeBindingRecord(entry.value, params.accountId);
     if (record && !liveKeys.has(entry.key)) {
-      await store.delete(entry.key);
+      pendingOps.push(store.delete(entry.key));
     }
   }
   for (const record of params.bindings) {
-    await store.register(buildThreadBindingStoreKey(record), toPluginJsonValue(record));
+    pendingOps.push(store.register(buildThreadBindingStoreKey(record), toPluginJsonValue(record)));
   }
+  await Promise.all(pendingOps);
 }
 
 function buildMatrixBindingIntroText(params: {
