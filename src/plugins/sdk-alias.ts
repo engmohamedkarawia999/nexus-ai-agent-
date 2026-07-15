@@ -171,7 +171,9 @@ function hasTrustedOpenClawRootIndicator(params: {
     (typeof params.packageJson.bin === "object" &&
       params.packageJson.bin !== null &&
       typeof params.packageJson.bin.openclaw === "string");
-  const hasOpenClawEntrypoint = fs.existsSync(path.join(params.packageRoot, "openclaw.mjs"));
+  const hasOpenClawEntrypoint =
+    fs.statSync(path.join(params.packageRoot, "openclaw.mjs"), { throwIfNoEntry: false }) !==
+    undefined;
   return hasCliEntryExport || hasOpenClawBin || hasOpenClawEntrypoint;
 }
 
