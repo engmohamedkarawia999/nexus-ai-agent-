@@ -267,7 +267,7 @@ function resolveFallbackPluginSource(record: InstalledPluginIndexRecord): string
   const rootDir = resolveInstalledPluginRootDir(record);
   for (const entry of DEFAULT_PLUGIN_ENTRY_CANDIDATES) {
     const candidate = path.join(rootDir, entry);
-    if (fs.existsSync(candidate)) {
+    if (fs.statSync(candidate, { throwIfNoEntry: false })) {
       return candidate;
     }
   }
