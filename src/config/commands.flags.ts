@@ -1,5 +1,5 @@
 // Normalizes command flag config records for CLI and channel commands.
-import { isPlainObject } from "../infra/plain-object.js";
+import { isRecord as isPlainObject } from "@openclaw/normalization-core/record-coerce";
 import type { CommandsConfig } from "./types.js";
 
 /** Boolean command flags accepted by the normalized commands config. */
