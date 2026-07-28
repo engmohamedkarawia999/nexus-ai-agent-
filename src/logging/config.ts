@@ -32,9 +32,6 @@ export function readLoggingConfig(): LoggingConfig | undefined {
     if (cachedLoggingConfig?.path === configPath) {
       return cachedLoggingConfig.logging;
     }
-    if (!fs.existsSync(configPath)) {
-      return undefined;
-    }
     // JSON5 mirrors the main config parser while keeping this early logger path dependency-light.
     const parsed = JSON5.parse(fs.readFileSync(configPath, "utf8"));
     const logging = isObjectRecord(parsed) ? parsed.logging : undefined;
